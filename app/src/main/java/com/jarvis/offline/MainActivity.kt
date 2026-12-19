@@ -30,6 +30,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.google.ai.client.generativeai.GenerativeModel
 
 class MainActivity : Activity() {
     private lateinit var memory: MemoryStore
