@@ -21,7 +21,6 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.*
 import android.text.InputType
-import com.google.firebase.Firebase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -38,7 +37,7 @@ class MainActivity : Activity() {
     private lateinit var answerView: TextView
     private val prefs by lazy { getSharedPreferences("jarvis_settings", MODE_PRIVATE) }
     private var firebaseReady = false
-    private var speechRecognizer: SpeechRecognizer? = null
+ 
     private var textToSpeech: TextToSpeech? = null
     private var ttsReady = false
     private var voiceOnly = true
@@ -210,27 +209,7 @@ class MainActivity : Activity() {
         try {
             // No google-services.json means the app remains usable in local-memory mode.
             if (FirebaseApp.getApps(this).isEmpty()) {
-                val initialized = FirebaseApp.initializeApp(this)
-                if (initialized == null) {
-                    firebaseReady = false
-                    return
-                }
-            }
-            Firebase.initialize(context = this)
-            if (BuildConfig.DEBUG) {
-                Firebase.appCheck.installAppCheckProviderFactory(
-                    DebugAppCheckProviderFactory.getInstance()
-                )
-            }
-            firebaseReady = true
-        } catch (_: Exception) {
-            firebaseReady = false
-        }
-    }
-
-    private fun updateAnswerForMode() {
-        if (!::answerView.isInitialized) return
-        answerView.text = if (modeSwitch.isChecked) {
+                {
             if (firebaseReady) "Gemini Online तैयार है। सवाल लिखकर पूछें।"
             else "Gemini अभी सेट नहीं है। Firebase Console से प्रोजेक्ट जोड़ें और app/google-services.json रखें।"
         } else {
