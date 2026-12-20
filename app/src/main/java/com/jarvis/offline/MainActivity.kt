@@ -22,10 +22,6 @@ import android.view.ViewGroup
 import android.widget.*
 import android.text.InputType
 import com.google.firebase.Firebase
-import com.google.firebase.FirebaseApp
-import com.google.firebase.ai.GenerativeBackend
-import com.google.firebase.ai.ai
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
